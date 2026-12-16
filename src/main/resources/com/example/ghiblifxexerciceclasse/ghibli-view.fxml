@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.ghiblifxexerciceclasse.HelloController"
+            >
+    <padding>
+        <Insets topRightBottomLeft="15"/>
+    </padding>
+    <top>
+        <Label text="Bibliotheque Studio Ghibli">
+            <padding>
+                <Insets bottom="10"/>
+            </padding>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="8">
+            <padding>
+                <Insets right="15"/>
+            </padding>
+            <StackPane>
+                <Label text="Aucune Affiche"/>
+                <ImageView fx:id="affiche" fitWidth="180" fitHeight="270" preserveRatio="true"/>
+            </StackPane>
+            <Label fx:id="compteur"/>
+        </VBox>
+    </left>
+
+    <center>
+        <TableView fx:id="tableFilms" prefWidth="520" prefHeight="290">
+            <columns>
+                <TableColumn fx:id="colTitre" text="Titre" prefWidth="200"/>
+                <TableColumn fx:id="colAnnee" text="Annee" prefWidth="60"/>
+                <TableColumn fx:id="colRealisateur" text="Realisateur" prefWidth="160"/>
+                <TableColumn fx:id="colDuree" text="Duree" prefWidth="85" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12"/>
+            </padding>
+
+            <GridPane hgap="8" vgap="8">
+                <Label text="Titre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="champTitre" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Titre Original" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="champOriginal" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Realisateur" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="champRealisateur" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Annee" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="champAnnee" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Duree (minute)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="champDuree" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Affiche URL" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="champImage" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Description" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextArea fx:id="champDescription" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3" wrapText="true" prefRowCount="2"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Ajouter" onAction="#ajouter"/>
+                <Button text="Modifier" onAction="#modifier"/>
+                <Button text="Supprimer" onAction="#supprimer"/>
+                <Button text="Vider le formulaire" onAction="#vider"/>
+            </HBox>
+            <Label fx:id="message"/>
+        </VBox>
+    </bottom>
+</BorderPane>
