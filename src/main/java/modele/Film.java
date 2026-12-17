@@ -1,6 +1,7 @@
 package modele;
 
 public class Film {
+    private int id;
     private String titre;
     private String titreOriginal;
     private String realisateur;
@@ -30,6 +31,14 @@ public class Film {
         this.duree = duree;
         this.image = image;
         this.description = description;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTitre() {
